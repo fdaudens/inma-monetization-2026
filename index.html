@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monetization in an Agent-Driven World — INMA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg-light: #e8e6e1;
+    --bg-dark: #1a1a1a;
+    --bg-blue: #2563b8;
+    --text-dark: #1a1a1a;
+    --text-light: #e8e6e1;
+    --pill-bg: #d8d5ce;
+    --pill-border: #c5c2bb;
+    --accent-green: #16a34a;
+    --accent-amber: #d97706;
+    --accent-red: #dc2626;
+    --r-background-color: var(--bg-light);
+    --r-main-font: 'Inter', -apple-system, sans-serif;
+    --r-heading-font: 'Anton', 'Impact', sans-serif;
+    --r-main-color: var(--text-dark);
+    --r-heading-color: var(--text-dark);
+    --r-link-color: var(--bg-blue);
+  }
+
+  .reveal { font-weight: 400; font-size: 22px; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section {
+    padding: 60px 60px 50px;
+    text-align: left;
+    height: 700px;
+    box-sizing: border-box;
+  }
+
+  .reveal h1, .reveal h2 {
+    font-family: 'Anton', 'Impact', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    margin: 0;
+  }
+  .reveal h1 { font-size: 5em; }
+  .reveal h2 { font-size: 3.2em; }
+  .reveal h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.1em;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin: 0;
+  }
+  .reveal p { font-size: 0.95em; line-height: 1.5; margin: 0.6em 0; }
+  .reveal li { font-size: 0.9em; line-height: 1.5; margin-bottom: 0.3em; }
+  .reveal ul, .reveal ol { margin-left: 1em; }
+  .reveal strong { font-weight: 700; }
+
+  .slide-header {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; font-family: 'Inter', sans-serif; font-size: 0.65em;
+    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    z-index: 10; border-bottom: 1.5px solid currentColor;
+  }
+  .slide-footer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; justify-content: flex-end; padding: 8px 0;
+    font-family: 'Inter', sans-serif; font-size: 0.6em; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; z-index: 10;
+    border-top: 1.5px solid currentColor;
+  }
+
+  .reveal .slides section { background: var(--bg-light); color: var(--text-dark); }
+  .reveal .slides section .slide-header,
+  .reveal .slides section .slide-footer { color: var(--text-dark); border-color: rgba(26,26,30,0.25); }
+
+  .reveal .slides section.dark { background: var(--bg-dark); color: var(--text-light); }
+  .reveal .slides section.dark h1,
+  .reveal .slides section.dark h2 { color: var(--text-light); }
+  .reveal .slides section.dark .slide-header,
+  .reveal .slides section.dark .slide-footer { color: var(--text-light); border-color: rgba(232,230,225,0.25); }
+
+  .reveal .slides section.blue { background: var(--bg-blue); color: white; }
+  .reveal .slides section.blue h1,
+  .reveal .slides section.blue h2 { color: white; }
+  .reveal .slides section.blue .slide-header,
+  .reveal .slides section.blue .slide-footer { color: white; border-color: rgba(255,255,255,0.3); }
+
+  .reveal .title-slide {
+    display: flex !important; flex-direction: column; justify-content: center;
+  }
+  .reveal .title-slide h1 { font-size: 5em; line-height: 0.95; margin-bottom: 0.2em; }
+  .reveal .title-slide .subtitle {
+    font-family: 'Inter', sans-serif; font-size: 1em; font-weight: 400;
+    color: rgba(26,26,30,0.5); text-transform: none; margin-top: 0.8em;
+  }
+  .reveal .title-slide .meta {
+    font-family: 'Inter', sans-serif; font-size: 0.75em;
+    color: rgba(26,26,30,0.4); margin-top: 0.3em;
+  }
+
+  .pill {
+    display: inline-block; padding: 8px 20px; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 0.72em; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    background: var(--pill-bg); color: var(--text-dark); border: 1.5px solid var(--pill-border);
+  }
+  .dark .pill { background: rgba(232,230,225,0.12); color: var(--text-light); border-color: rgba(232,230,225,0.2); }
+  .blue .pill { background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.25); }
+
+  .slide-grid { height: 100%; }
+  .slide-grid.g-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; height: 100%; }
+  .slide-grid.g-2-3 { display: grid; grid-template-columns: 2fr 3fr; gap: 40px; height: 100%; }
+  .slide-grid .col-heading { display: flex; flex-direction: column; justify-content: flex-end; }
+  .slide-grid .col-body { display: flex; flex-direction: column; justify-content: center; }
+
+  .reveal table { border-collapse: collapse; font-size: 0.78em; width: 100%; margin: 0.6em 0; }
+  .reveal table th {
+    background: var(--text-dark); color: var(--bg-light); font-weight: 600;
+    padding: 8px 12px; text-align: left; font-family: 'Inter', sans-serif;
+    text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.85em;
+  }
+  .reveal table td { padding: 8px 12px; border-bottom: 1px solid rgba(26,26,30,0.12); vertical-align: top; }
+  .dark table th { background: var(--text-light); color: var(--text-dark); }
+  .dark table td { border-bottom-color: rgba(232,230,225,0.15); }
+
+  .callout {
+    background: rgba(26,26,30,0.06); border-left: 3px solid var(--text-dark);
+    padding: 12px 16px; margin: 0.6em 0; font-size: 0.85em;
+  }
+  .dark .callout { background: rgba(232,230,225,0.08); border-left-color: var(--text-light); }
+  .blue .callout { background: rgba(255,255,255,0.1); border-left-color: rgba(255,255,255,0.5); }
+
+  .num-list { list-style: none; margin: 0; padding: 0; counter-reset: numlist; }
+  .num-list li {
+    counter-increment: numlist; display: flex; align-items: flex-start;
+    gap: 12px; margin-bottom: 0.6em; font-size: 0.9em;
+  }
+  .num-list li::before {
+    content: counter(numlist); font-family: 'Anton', sans-serif;
+    font-size: 1.4em; line-height: 1; min-width: 24px; opacity: 0.4;
+  }
+
+  .layer-stack { display: flex; flex-direction: column; gap: 5px; }
+  .layer-card { padding: 14px 18px; border-radius: 4px; position: relative; }
+  .layer-card .layer-num {
+    font-family: 'Anton', sans-serif; font-size: 1.4em; opacity: 0.2;
+    position: absolute; right: 14px; top: 10px;
+  }
+  .layer-card h3 { font-size: 0.95em; margin-bottom: 2px; }
+  .layer-card p { font-size: 0.78em; opacity: 0.7; margin: 0; }
+
+  .flow-row { display: flex; align-items: center; gap: 8px; }
+  .flow-box {
+    padding: 10px 16px; border-radius: 4px; font-size: 0.82em;
+    font-weight: 500; text-align: center; white-space: nowrap;
+  }
+  .flow-arrow { font-family: 'Anton', sans-serif; font-size: 1.3em; opacity: 0.25; }
+
+  .stat-row { display: flex; gap: 14px; margin: 0.6em 0; }
+  .stat-card { flex: 1; text-align: center; padding: 14px 10px; border-radius: 4px; }
+  .stat-card .stat-num { font-family: 'Anton', sans-serif; font-size: 2.6em; line-height: 1; }
+  .stat-card .stat-label { font-size: 0.7em; opacity: 0.6; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  /* Hypothesis label */
+  .hypothesis {
+    display: inline-block; padding: 6px 16px; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 0.65em; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    background: rgba(37,99,184,0.1); color: var(--bg-blue);
+    border: 1.5px solid rgba(37,99,184,0.25); margin-bottom: 0.8em;
+  }
+  .dark .hypothesis {
+    background: rgba(100,160,255,0.12); color: #7db4f0;
+    border-color: rgba(100,160,255,0.25);
+  }
+  .blue .hypothesis {
+    background: rgba(255,255,255,0.15); color: white;
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .timeline { display: flex; gap: 12px; align-items: stretch; }
+  .timeline-col { flex: 1; padding: 18px; border-radius: 4px; display: flex; flex-direction: column; }
+  .timeline-col .time-label { font-family: 'Anton', sans-serif; font-size: 1.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .timeline-col ul { margin: 0; padding-left: 1em; flex: 1; }
+  .timeline-col li { font-size: 0.78em; margin-bottom: 0.3em; }
+  .timeline-col .time-msg { font-size: 0.8em; font-weight: 600; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(26,26,30,0.15); min-height: 3.2em; display: flex; align-items: flex-start; }
+
+  .reveal .progress { color: var(--bg-blue); height: 3px; }
+  .reveal .slide-number { display: none; }
+
+  /* Slow flash for "The Click is Dying" */
+  @keyframes slow-flash {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  .flash-slow {
+    animation: slow-flash 2.5s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+
+<!-- ============================================================ -->
+<!-- TITLE -->
+<!-- ============================================================ -->
+<section class="title-slide">
+  <h1>Monetization<br>in an Agent-<br>Driven World</h1>
+  <div class="subtitle">INMA Agentic AI Masterclass</div>
+  <div class="meta">February 2026</div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 1 — TWO INTERNETS, ONE PROBLEM -->
+<!-- ============================================================ -->
+<section>
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div class="slide-grid g-2-3">
+    <div class="col-heading">
+      <h2 style="font-size: 3.6em;">Two<br>Internets,<br>One Problem</h2>
+    </div>
+    <div class="col-body">
+      <img src="ai-vs-human-web-traffic.png" alt="Bot vs Human HTTP requests: 55.3% Human, 44.7% Bot" style="width: 90%; border-radius: 6px;">
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+  <aside class="notes">
+    <p>83% of Americans didn't pay for news last year. Only 8% believe they have a responsibility to pay.</p>
+    <p>The human Internet already struggles to pay for content. Now there's a second one — bots make up 44.7% of all HTTP requests.</p>
+  </aside>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 2 — THE CLICK IS DYING -->
+<!-- ============================================================ -->
+<section>
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex: 1;">
+      <!-- Before AI -->
+      <div>
+        <div style="text-align: center; font-family: 'Inter'; font-size: 0.9em; font-weight: 500; margin-bottom: 1em; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.06em;">Before AI</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#5b6abf" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#5b6abf" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Search</span>
+          </div>
+          <div class="flash-slow" style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.35;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#9ba3d6" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#9ba3d6" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Click</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#e07856" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#e07856" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Read</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#5b6abf" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#5b6abf" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Act</span>
+          </div>
+        </div>
+      </div>
+      <!-- Divider -->
+      <div style="width: 2px; height: 60%; border-left: 2.5px dashed rgba(26,26,30,0.25);"></div>
+      <!-- Now -->
+      <div>
+        <div style="text-align: center; font-family: 'Inter'; font-size: 0.9em; font-weight: 500; margin-bottom: 1em; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.06em;">Now</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#5b6abf" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#5b6abf" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Ask</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#e07856" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#e07856" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Answer</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <svg width="70" height="70" viewBox="0 0 70 70"><polygon points="10,5 50,35 10,65" fill="#9ba3d6" opacity="0.9"/><polygon points="30,5 70,35 30,65" fill="#9ba3d6" opacity="0.45"/></svg>
+            <span style="font-family: 'Inter'; font-weight: 600; font-size: 0.85em;">Act</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+  <aside class="notes">
+    <p>Training is a one-time event. Inference happens millions of times a day — and it's where content becomes most valuable.</p>
+  </aside>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 3 — TRAINING VS INFERENCE -->
+<!-- ============================================================ -->
+<section class="dark">
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div class="slide-grid g-2-3">
+    <div class="col-heading">
+      <h2 style="font-size: 3.2em;">Training<br><span style="opacity: 0.25;">vs.</span><br>Inference</h2>
+    </div>
+    <div class="col-body">
+      <div style="display: flex; gap: 16px; margin-bottom: 1.5em;">
+        <!-- Training -->
+        <div style="flex: 1; background: rgba(232,230,225,0.06); border: 1.5px solid rgba(232,230,225,0.12); border-radius: 4px; padding: 20px;">
+          <div style="font-family: 'Anton'; font-size: 1.3em; text-transform: uppercase; opacity: 0.4; margin-bottom: 6px;">Training</div>
+          <p style="font-size: 0.85em; opacity: 0.7; margin: 0 0 0.6em;">Feeding content into models to build their knowledge.</p>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">Licensing deals</span>
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">One-time payments</span>
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">Opt-out battles</span>
+          </div>
+          <p style="font-size: 0.78em; opacity: 0.5; margin-top: 0.8em;">Where most publishers have focused.</p>
+        </div>
+        <!-- Inference -->
+        <div style="flex: 1; background: rgba(22,163,74,0.1); border: 1.5px solid rgba(22,163,74,0.25); border-radius: 4px; padding: 20px;">
+          <div style="font-family: 'Anton'; font-size: 1.3em; text-transform: uppercase; color: #6ee7a0; margin-bottom: 6px;">Inference</div>
+          <p style="font-size: 0.85em; opacity: 0.7; margin: 0 0 0.6em;">Real-time retrieval and grounding when agents answer queries.</p>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">Per-query pricing</span>
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">Recurring revenue</span>
+            <span class="pill" style="font-size: 0.6em; padding: 4px 12px;">Attribution</span>
+          </div>
+          <p style="font-size: 0.78em; color: #6ee7a0; margin-top: 0.8em; font-weight: 500;">Where the emerging opportunity is.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 4 — THE STACK: RIGHTS → ACCESS → PAYMENT -->
+<!-- ============================================================ -->
+<section>
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div class="slide-grid g-2-3">
+    <div class="col-heading">
+      <h2 style="font-size: 3em;">Rights<br>&rarr; Access<br>&rarr; Payment</h2>
+      <p style="opacity: 0.5; margin-top: 0.6em; font-size: 0.85em;">Three layers, in that order.</p>
+    </div>
+    <div class="col-body">
+      <div class="layer-stack">
+        <div class="layer-card" style="background: rgba(124,58,237,0.08); border: 1.5px solid rgba(124,58,237,0.2);">
+          <div class="layer-num">01</div>
+          <h3 style="color: #7c3aed;">Rights & Permissions</h3>
+        </div>
+        <div class="layer-card" style="background: rgba(37,99,184,0.08); border: 1.5px solid rgba(37,99,184,0.2);">
+          <div class="layer-num">02</div>
+          <h3 style="color: var(--bg-blue);">Access & Enforcement</h3>
+        </div>
+        <div class="layer-card" style="background: rgba(22,163,74,0.08); border: 1.5px solid rgba(22,163,74,0.2);">
+          <div class="layer-num">03</div>
+          <h3 style="color: var(--accent-green);">Payment & Value Exchange</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 4 — THE LANDSCAPE (CONTINUUM) -->
+<!-- ============================================================ -->
+<section>
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <h2 style="font-size: 2.6em; margin-bottom: 0.3em;">The Landscape</h2>
+    <!-- Continuum axis -->
+    <div style="display: flex; align-items: center; gap: 10px; margin: 0.4em 0 0.2em;">
+      <span style="font-family: 'Inter'; font-size: 0.7em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.4; white-space: nowrap;">Cash the check</span>
+      <div style="flex: 1; height: 3px; background: linear-gradient(to right, rgba(26,26,30,0.15), var(--bg-blue)); border-radius: 2px;"></div>
+      <span style="font-family: 'Inter'; font-size: 0.7em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.4; white-space: nowrap;">Build the pipe</span>
+    </div>
+    <!-- Five stops -->
+    <div style="display: flex; gap: 10px; flex: 1; margin-top: 0.6em;">
+      <!-- 1 Licensing -->
+      <div style="flex: 1; background: rgba(26,26,30,0.04); border: 1.5px solid rgba(26,26,30,0.1); border-radius: 4px; padding: 14px 12px; display: flex; flex-direction: column;">
+        <div style="font-family: 'Anton'; font-size: 1.1em; text-transform: uppercase; opacity: 0.35; margin-bottom: 4px;">Licensing</div>
+        <p style="font-size: 0.78em; opacity: 0.7; margin: 0; line-height: 1.6;">OpenAI<br>Microsoft PCM</p>
+      </div>
+      <!-- 2 Revenue sharing -->
+      <div style="flex: 1; background: rgba(37,99,184,0.04); border: 1.5px solid rgba(37,99,184,0.1); border-radius: 4px; padding: 14px 12px; display: flex; flex-direction: column;">
+        <div style="font-family: 'Anton'; font-size: 1.1em; text-transform: uppercase; color: rgba(37,99,184,0.5); margin-bottom: 4px;">Rev Share</div>
+        <p style="font-size: 0.78em; opacity: 0.7; margin: 0; line-height: 1.6;">Perplexity<br>ProRata</p>
+      </div>
+      <!-- 3 Marketplace -->
+      <div style="flex: 1; background: rgba(37,99,184,0.06); border: 1.5px solid rgba(37,99,184,0.14); border-radius: 4px; padding: 14px 12px; display: flex; flex-direction: column;">
+        <div style="font-family: 'Anton'; font-size: 1.1em; text-transform: uppercase; color: rgba(37,99,184,0.65); margin-bottom: 4px;">Retrieval<br>APIs</div>
+        <p style="font-size: 0.78em; opacity: 0.7; margin: 0; line-height: 1.6;">Miso<br>Infactory<br>AskNews<br>Unido</p>
+      </div>
+      <!-- 4 Pay-per-crawl -->
+      <div style="flex: 1; background: rgba(37,99,184,0.08); border: 1.5px solid rgba(37,99,184,0.18); border-radius: 4px; padding: 14px 12px; display: flex; flex-direction: column;">
+        <div style="font-family: 'Anton'; font-size: 1.1em; text-transform: uppercase; color: rgba(37,99,184,0.8); margin-bottom: 4px;">Pay-per-<br>crawl</div>
+        <p style="font-size: 0.78em; opacity: 0.7; margin: 0; line-height: 1.6;">Cloudflare<br>TollBit<br>Akamai</p>
+      </div>
+      <!-- 5 Open standards -->
+      <div style="flex: 1; background: rgba(37,99,184,0.12); border: 1.5px solid rgba(37,99,184,0.25); border-radius: 4px; padding: 14px 12px; display: flex; flex-direction: column;">
+        <div style="font-family: 'Anton'; font-size: 1.1em; text-transform: uppercase; color: var(--bg-blue); margin-bottom: 4px;">Open<br>Standards</div>
+        <p style="font-size: 0.78em; opacity: 0.7; margin: 0; line-height: 1.6;">RSL<br>x402<br>MCP</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 5 — OPEN VS PLATFORM: THE REAL CHOICE -->
+<!-- ============================================================ -->
+<section class="dark">
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div class="slide-grid g-2-3">
+    <div class="col-heading">
+      <h2 style="font-size: 3.2em;">Open<br>Protocols<br>vs. Platform<br>Rails</h2>
+    </div>
+    <div class="col-body">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Open (RSL, x402, MCP)</th>
+            <th>Platform (OpenAI, MS, Google)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pricing</strong></td>
+            <td>You set the price</td>
+            <td>They set / negotiate</td>
+          </tr>
+          <tr>
+            <td><strong>Transparency</strong></td>
+            <td>Auditable</td>
+            <td>"Trust us"</td>
+          </tr>
+          <tr>
+            <td><strong>Reach</strong></td>
+            <td>Any agent, any tool</td>
+            <td>Their ecosystem only</td>
+          </tr>
+          <tr>
+            <td><strong>Demand</strong></td>
+            <td>Emerging</td>
+            <td>Built-in (Copilot, ChatGPT)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+  <aside class="notes">
+    <p>Remember: MCP and agents.md were open-sourced because platforms <em>need</em> common protocols to scale. The incentive structure is aligned.</p>
+    <p><strong>Hypothesis for discussion:</strong> Do both. Sign the deals now. Invest in open standards for leverage. The Perplexity warning: Pro cut deep research from 600/day to 20/month — when the platform controls the payment layer, publishers are passengers.</p>
+  </aside>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 6 — TIMELINES: WHAT'S REAL, WHAT'S COMING -->
+<!-- ============================================================ -->
+<section class="blue">
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <h2 style="font-size: 2.6em; margin-bottom: 0.5em;">Timelines &<br>What To Do</h2>
+    <div class="timeline" style="flex: 1;">
+      <div class="timeline-col" style="background: rgba(255,255,255,0.12);">
+        <div class="time-label">Already works</div>
+        <ul>
+          <li>OAuth subscription passthrough into chatbots</li>
+          <li>Pay-per-crawl</li>
+          <li>Licensing & Revenue sharing</li>
+        </ul>
+        <div class="time-msg" style="border-top-color: rgba(255,255,255,0.2);">You can start this Monday.</div>
+      </div>
+      <div class="timeline-col" style="background: rgba(255,255,255,0.08);">
+        <div class="time-label">Within weeks/months?</div>
+        <ul>
+          <li>Agentic commerce protocols for publishing</li>
+          <li>Demand takes off</li>
+          <li>Agent wallets & automated negotiation</li>
+          <li>RSL adoption reaching critical mass</li>
+        </ul>
+        <div class="time-msg" style="border-top-color: rgba(255,255,255,0.2);">Experiment and shape the terms.</div>
+      </div>
+      <div class="timeline-col" style="background: rgba(255,255,255,0.05);">
+        <div class="time-label">2&ndash;4 years</div>
+        <ul>
+          <li>Data products outperform articles as revenue unit</li>
+          <li>Dynamic information pricing</li>
+          <li>Content as API, not as page</li>
+        </ul>
+        <div class="time-msg" style="border-top-color: rgba(255,255,255,0.2);">Re-architect for agents, not pages.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- CLOSING -->
+<!-- ============================================================ -->
+<section class="dark">
+  <div class="slide-header"><span>MONETIZATION IN AN AGENT-DRIVEN WORLD</span><span>INMA 2026</span></div>
+  <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center;">
+    <h2 style="font-size: 3.2em; margin: 0 auto; max-width: 800px; line-height: 1;">Blocking AI<br><span style="opacity: 0.25;">is not a strategy.</span><br>Pricing AI<br><span style="opacity: 0.25;">is.</span></h2>
+  </div>
+  <div class="slide-footer">FLORENT DAUDENS</div>
+</section>
+
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  width: 960,
+  height: 700,
+  margin: 0,
+  center: false,
+  transition: 'none',
+  backgroundTransition: 'none',
+  controlsLayout: 'edges',
+  progress: true,
+  plugins: [ RevealNotes ],
+});
+</script>
+</body>
+</html>
