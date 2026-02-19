@@ -217,8 +217,8 @@
   <div class="meta">February 2026</div>
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
-    <p>Welcome everyone. I'm Florent Daudens — I run Mizal, an AI-native content discovery platform, and I teach AI journalism at the University of Montreal and CUNY.</p>
-    <p>My angle today: I'm not coming at this as a policy person or a platform exec. I build tools that sit in the space between publishers and AI systems, so I see both sides of the plumbing every day.</p>
+    <p>Welcome everyone. I'm Florent Daudens — I run Mizal, an AI-native content discovery platform.</p>
+    <p>My angle today: I build tools that sit in the space between publishers and AI systems, so I see both sides of the plumbing every day.</p>
     <p>The question we're tackling: how do publishers actually make money when AI agents — not humans — are the ones consuming your content?</p>
   </aside>
 </section>
@@ -239,10 +239,10 @@
   </div>
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
-    <p>This chart shows bot vs. human HTTP traffic. According to Imperva's 2025 Bad Bot Report, automated traffic has now surpassed human activity for the first time — 51% of all web traffic is bots.</p>
-    <p>Context from Pew Research: 83% of Americans didn't pay for news in the past year. Only 8% believe Americans have a responsibility to pay for news. The human Internet already struggles to monetize content. Now there's a second Internet layered on top — one that consumes content at scale but generates zero pageviews, zero ad impressions, zero subscription conversions.</p>
-    <p>This isn't just scrapers. It's AI agents retrieving information to answer user queries. Your content is being consumed — it's just not being consumed by humans anymore. The entire monetization model built on eyeballs and clicks doesn't work for an audience of machines.</p>
-    <p>That's the problem we're here to solve.</p>
+    <p>So we already had a problem we know well. It's hard to make people pay for news. From Pew Research: 83% of Americans didn't pay for news in the past year. Only 8% believe Americans have a responsibility to pay for news. The human Internet already struggles to monetize content.</p>
+    <p>Now there's a second Internet layered on top — one that consumes content at scale but generates zero pageviews, zero ad impressions, zero subscription conversions.</p>
+    <p>This chart from Cloudflare shows bot vs. human HTTP traffic. Other sources like Imperva's 2025 Bad Bot Report say automated traffic has already surpassed human activity — 51% of all web traffic is now bots.</p>
+    <p>This isn't just scrapers. It's AI agents retrieving information to answer user queries. The entire monetization model built on eyeballs and clicks doesn't work for an audience of machines.</p>
   </aside>
 </section>
 
@@ -300,11 +300,11 @@
   </div>
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
-    <p>Look at what's disappearing: the click. That middle step — the one our entire business model depends on.</p>
+    <p>I think it's fundamental to underline how much the click is crucial in the actual ecosystem. That middle step — the one our entire business model depends on — is disappearing.</p>
     <p>Before AI: Search → Click → Read → Act. Every step required visiting your site. Ads loaded, paywalls triggered, analytics fired. The click was the toll booth.</p>
     <p>Now: Ask → Answer → Act. The user never leaves the chat interface. The agent retrieves your content, synthesizes it, and delivers the answer. Your journalism powered the response, but you got nothing for it.</p>
-    <p>This isn't theoretical — it's already happening at scale. In February 2024, Gartner predicted search engine volume would drop 25% by 2026 due to AI chatbots and virtual agents. Some publishers are already reporting significant declines in referral traffic from Google as AI Overviews expand.</p>
-    <p>The flash on "Click" is intentional — it's the part that's fading away. The question isn't whether the click dies. It's what replaces it as the revenue event.</p>
+    <p>This isn't theoretical. It's already happening at scale. Some publishers are already reporting significant declines in referral traffic from Google as AI Overviews expand.</p>
+    <p>The flash on "Click" is intentional. It's the part that's fading away. The question isn't whether the click dies. It's what replaces it as the revenue event.</p>
   </aside>
 </section>
 
@@ -347,11 +347,11 @@
   </div>
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
-    <p>This is the most important distinction in the entire talk. Training vs. inference — two completely different moments where AI uses your content, with completely different economics.</p>
+    <p>Training vs. inference — two completely different moments where AI uses your content, with completely different economics. And the industry focused mostly on training until recently.</p>
     <p><strong>Training:</strong> This is when your content gets baked into the model's weights. It happened already — past tense for most of it. The deals you've seen in the news (OpenAI-News Corp, OpenAI-AP, etc.) are mostly training licenses. They're lump sums or annual fees. Once the model is trained, your content is embedded. You can't un-ring that bell.</p>
     <p><strong>Inference:</strong> This is the real-time moment — when a user asks a question and the AI retrieves fresh content to ground its answer. This happens millions of times per day, and it's growing exponentially. This is where your content has ongoing, per-query value. And critically, this is where attribution, freshness, and accuracy matter most.</p>
     <p>The analogy: training is like selling the rights to your back catalog. Inference is like getting royalties every time someone plays the song. Most of the industry's energy has gone into fighting over training. The real revenue opportunity is in inference.</p>
-    <p>Key data point: as of mid-2025, ChatGPT users were sending over 2.6 billion messages per day — and the platform has over 800 million weekly active users. Each query that touches news content is a potential monetization event — if the infrastructure exists to capture it.</p>
+    <p>Key data points: as of mid-2025, ChatGPT users were sending over 2.6 billion messages per day — and the platform has over 800 million weekly active users. OpenAI says ChatGPT receives 1 million prompts per week about local news alone. Each query that touches news content is a potential monetization event — if the infrastructure exists to capture it.</p>
   </aside>
 </section>
 
@@ -386,7 +386,7 @@
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
     <p>Before we look at who's doing what, let's understand the stack. There are three layers that need to exist — in order — for any monetization model to work.</p>
-    <p><strong>Layer 1 — Rights & Permissions:</strong> Who's allowed to use your content, under what conditions? This includes robots.txt, terms of service, and newer machine-readable standards like RSL (Really Simple Licensing). Without clear rights signals, everything else is moot.</p>
+    <p><strong>Layer 1 — Rights & Permissions:</strong> Who's allowed to use your content, under what conditions? Historically, robots.txt was the backbone of this — it was the gentleman's agreement of the web. But nobody respects it anymore. A Duke University study found many AI bots never even check the file, and Cloudflare data shows 72% of UK sites experience AI crawler violations of robots.txt rules. That's why newer standards like RSL (Really Simple Licensing) matter — RSL doesn't just say "crawl or don't," it declares licensing terms and pricing in a machine-readable way. It still relies on trust, but it also creates a legal framework: if you violate explicit licensing terms, that's a much stronger basis for litigation than violating robots.txt.</p>
     <p><strong>Layer 2 — Access & Enforcement:</strong> How does the AI actually get your content, and how do you control that access? This is where APIs, crawl gates (TollBit, Cloudflare), and authentication layers live. Think of it as the lock on the door — rights say who has the key, access is the actual lock mechanism.</p>
     <p><strong>Layer 3 — Payment & Value Exchange:</strong> How does money flow back? Per-query fees, revenue shares, licensing payments, or even crypto-native micropayments (x402). This only works if layers 1 and 2 are in place.</p>
     <p>The mistake many publishers make: jumping straight to layer 3 ("pay me!") without having layers 1 and 2 sorted. You need to declare your terms, enforce access, THEN monetize. In that order.</p>
@@ -439,11 +439,11 @@
   <div class="slide-footer">FLORENT DAUDENS</div>
   <aside class="notes">
     <p>This is the continuum from passive to active monetization. Let me walk through each category left to right.</p>
-    <p><strong>Licensing</strong> (Cash the check): The simplest model. OpenAI signed a licensing deal with AP in 2023 (terms undisclosed). The News Corp deal is reportedly worth over $250M over five years. Microsoft's Publisher Content Manager (PCM) lets publishers opt content into Copilot in exchange for traffic attribution. These are known quantities — big checks, limited control. The risk: once you've signed, you have very little leverage over how your content is used.</p>
+    <p><strong>Licensing</strong> (Cash the check): The simplest model. OpenAI signed a licensing deal with AP in 2023 (terms undisclosed). The News Corp deal is reportedly worth over $250M over five years. Microsoft's Publisher Content Manager (PCM) lets publishers opt content into Copilot in exchange for traffic attribution — interesting concept, but the open question is: what's the actual demand? How many Copilot users are triggering publisher content, and what does the traffic look like? These are known quantities — big checks, limited control. The risk: once you've signed, you have very little leverage over how your content is used.</p>
     <p><strong>Revenue sharing</strong>: Perplexity's publisher program shares ad revenue when your content is cited. ProRata uses AI to measure content contribution to every AI-generated answer and distributes revenue proportionally. More dynamic than licensing, but still platform-dependent.</p>
     <p><strong>Retrieval APIs</strong>: This is where it gets interesting. Companies like Infactory, AskNews, Miso, and Unido build APIs that serve publisher content to AI agents at inference time. The publisher controls pricing, access terms, and gets paid per query. You're selling a product — structured, fresh, verified information — not just granting permission.</p>
     <p><strong>Pay-per-crawl</strong>: Cloudflare's AI Audit and TollBit sit at the infrastructure layer — they intercept AI crawlers and charge per request before content is served. Think of it as a toll road. Akamai is doing similar things at the CDN level. Low effort for publishers, but you're monetizing the access, not the value of the content.</p>
-    <p><strong>Open Standards</strong>: RSL (Really Simple Licensing, from the RSL Collective — backed by Cloudflare, Akamai, Fastly, Yahoo, Ziff Davis, and others) gives publishers a machine-readable way to declare licensing terms and pricing. Where robots.txt says "crawl or don't," RSL says "here are the rules and costs." x402 is Coinbase's open payment protocol built on the HTTP 402 status code — an AI agent hits a paywall, and x402 handles micropayment automatically, no human needed. MCP (Model Context Protocol, from Anthropic) standardizes how agents connect to external tools and data. These aren't revenue models themselves — they're the infrastructure that makes scalable, publisher-controlled monetization possible.</p>
+    <p><strong>Open Standards</strong>: RSL (Really Simple Licensing, from the RSL Collective — backed by Cloudflare, Akamai, Fastly, Yahoo, Ziff Davis, and others) gives publishers a machine-readable way to declare licensing terms and pricing. Where robots.txt says "crawl or don't," RSL says "here are the rules and costs." x402 is Coinbase's open payment protocol built on the HTTP 402 status code — an AI agent hits a paywall, and x402 handles micropayment automatically, no human needed. MCP (Model Context Protocol, from Anthropic) standardizes how agents connect to external tools and data — and this one is actionable now. Google, OpenAI, and others have adopted MCP. Publishers can already build MCP servers that expose their content to AI agents on their own terms. These aren't revenue models themselves — they're the infrastructure that makes scalable, publisher-controlled monetization possible.</p>
     <p>The further right you go, the more control you have — but also the more you need to build.</p>
   </aside>
 </section>
